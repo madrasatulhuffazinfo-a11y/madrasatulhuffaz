@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Proxy API traffic to your hosted Node.js Express backend
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR_BACKEND_HOST.example.com/api/:splat"
+  status = 200
+  force = true
+
+# SPA Fallback (supports /verify?cert=... and client routes)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

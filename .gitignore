@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+backups/
+*.log
+*.bak
+*.dump
+*.sql.gz
+.env*
+!.env.example
+.DS_Store
